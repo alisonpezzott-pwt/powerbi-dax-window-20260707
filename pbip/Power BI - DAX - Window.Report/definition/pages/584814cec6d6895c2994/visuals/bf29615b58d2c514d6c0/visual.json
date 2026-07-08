@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "bf29615b58d2c514d6c0",
   "position": {
-    "x": 266.19469026548671,
-    "y": 36.8141592920354,
+    "x": 266.59949622166243,
+    "y": 37.178841309823675,
     "z": 0,
-    "height": 647.079646017699,
-    "width": 703.716814159292,
+    "height": 646.54911838790929,
+    "width": 847.85894206549108,
     "tabOrder": 0
   },
   "visual": {
@@ -47,6 +47,48 @@
               },
               "queryRef": "Vendas.Total Vendas",
               "nativeQueryRef": "Total Vendas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "1. Média Móvel 3M"
+                }
+              },
+              "queryRef": "Medidas.1. Média Móvel 3M",
+              "nativeQueryRef": "1. Média Móvel 3M"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "2. Acumulado no período selecionado"
+                }
+              },
+              "queryRef": "Medidas.2. Acumulado no período selecionado",
+              "nativeQueryRef": "2. Acumulado no período selecionado"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "3. Acumulado no período do ano"
+                }
+              },
+              "queryRef": "Medidas.3. Acumulado no período do ano",
+              "nativeQueryRef": "3. Acumulado no período do ano"
             }
           ]
         }
@@ -75,6 +117,36 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "171.9974556363032D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.2. Acumulado no período selecionado"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "174.26951785982953D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.3. Acumulado no período do ano"
           }
         }
       ]

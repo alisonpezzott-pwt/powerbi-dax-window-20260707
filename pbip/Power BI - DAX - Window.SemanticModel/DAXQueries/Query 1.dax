@@ -1,0 +1,13 @@
+EVALUATE
+CALCULATETABLE(
+    WINDOW(
+        -2, REL,
+        0, REL,
+        ALL(
+            'Calendário'[Mês-Ano],
+            'Calendário'[Ano-Mês]
+        ),
+        ORDERBY('Calendário'[Ano-Mês])
+    ),
+    'Calendário'[Ano-Mês] = 202602
+)

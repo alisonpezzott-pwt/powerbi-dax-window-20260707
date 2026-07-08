@@ -11,19 +11,20 @@ table Medidas
 			
 			    AVERAGEX (
 			        WINDOW (
-			            -2, REL,  
-			            0, REL,   
+			            -2, REL,
+			            0, REL,
 			            ALLSELECTED (
-			                'Calendário'[Mês-Ano], 
-			                'Calendário'[Ano-Mês] 
+			                'Calendário'[Mês-Ano],
+			                'Calendário'[Ano-Mês]
 			            ),
 			            ORDERBY ('Calendário'[Ano-Mês], ASC )
-			        ), 
+			        ),
 			        [0. Total Vendas]
 			    )
+			
 			```
 		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
-		lineageTag: dfd8adf5-d7a3-48fc-aeb7-9a8ddb23cdf8
+		lineageTag: b485accf-b23f-4b65-94f3-dddcdbaa9031
 
 		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
@@ -32,9 +33,9 @@ table Medidas
 			    SUMX (
 			        WINDOW (
 			            1, ABS,
-			            0, REL, 
-			            ALLSELECTED ( 
-			                'Calendário'[Mês-Ano], 
+			            0, REL,
+			            ALLSELECTED (
+			                'Calendário'[Mês-Ano],
 			                'Calendário'[Ano-Mês]
 			            ),
 			            ORDERBY ( 'Calendário'[Ano-Mês], ASC )
@@ -42,9 +43,10 @@ table Medidas
 			        [0. Total Vendas]
 			    )
 			
+			
 			```
 		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
-		lineageTag: 79f2fbaa-3cca-4572-a5b8-b84ebd430eef
+		lineageTag: e3d60b6e-49e4-44c1-bb00-003226f0799c
 
 		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
@@ -53,10 +55,10 @@ table Medidas
 			    SUMX (
 			        WINDOW (
 			            1, ABS,
-			            0, REL, 
-			            ALLSELECTED ( 
-			                'Calendário'[Ano], 
-			                'Calendário'[Mês-Ano], 
+			            0, REL,
+			            ALLSELECTED (
+			                'Calendário'[Ano],
+			                'Calendário'[Mês-Ano],
 			                'Calendário'[Ano-Mês]
 			            ),
 			            ORDERBY ( 'Calendário'[Ano-Mês], ASC ),
@@ -64,21 +66,22 @@ table Medidas
 			        ),
 			        [0. Total Vendas]
 			    )
+			
 			```
 		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
-		lineageTag: cb4c8336-2901-4d19-b91b-c37959e650b8
+		lineageTag: 8bde0361-2632-4c37-abc4-8edd7a317d35
 
 		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
 	measure '4. % Pareto Produto' = ```
 			
-			VAR ProdutosComVendas = 
+			VAR ProdutosComVendas =
 			    ADDCOLUMNS (
 			        ALLSELECTED ( 'Produto'[Cód. Produto] ),
 			        "@TotalVendas", [0. Total Vendas]
 			    )
 			
-			VAR VendasAcumuladas = 
+			VAR VendasAcumuladas =
 			    SUMX (
 			        WINDOW (
 			            1, ABS,
@@ -97,9 +100,10 @@ table Medidas
 			
 			RETURN
 			    DIVIDE ( VendasAcumuladas, TotalVendasSelecionadas )
+			
 			```
-		formatString: #,0.00%;-#,0.00%;#,0.00%
-		lineageTag: 02d003d5-efb2-4d68-9f98-a788516f2b8f
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f8d59a51-3a58-48f1-b73b-6416fe13f46b
 
 	column Value
 		isHidden
