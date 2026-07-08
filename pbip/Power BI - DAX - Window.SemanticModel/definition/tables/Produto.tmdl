@@ -1,0 +1,53 @@
+table Produto
+	lineageTag: 01122a93-052c-4aac-9287-723e98814814
+
+	column 'Cód. Produto'
+		dataType: int64
+		formatString: 0
+		lineageTag: 42092714-1b14-45ba-b877-c6fcb0ac5464
+		summarizeBy: none
+		sourceColumn: Cód. Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descrição
+		dataType: string
+		lineageTag: a0bdf6e0-bd6f-45da-b109-adee7b78f66d
+		summarizeBy: none
+		sourceColumn: Descrição
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categoria
+		dataType: string
+		lineageTag: 7d65116d-7beb-441a-af7f-7561664d56f8
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Preço Unitário'
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 0d7b1b35-8559-456e-b37c-d7e37e58c02e
+		summarizeBy: none
+		sourceColumn: Preço Unitário
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	partition Produto = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents(Path & "produto.csv"), [Delimiter = ";", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Cód. Produto", Int64.Type}, {"Descrição", type text}, {"Categoria", type text}, {"Preço Unitário", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

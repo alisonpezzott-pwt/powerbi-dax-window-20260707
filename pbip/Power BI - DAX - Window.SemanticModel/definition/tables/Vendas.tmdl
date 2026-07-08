@@ -1,0 +1,77 @@
+table Vendas
+	lineageTag: 9dd72642-6225-4d0c-9009-befb0decd201
+
+	column 'ID Venda'
+		dataType: int64
+		formatString: 0
+		lineageTag: be5eafb2-94a6-4ba5-9288-d7c75a877246
+		summarizeBy: none
+		sourceColumn: ID Venda
+
+		annotation SummarizationSetBy = User
+
+	column 'Data Venda'
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 0c179aba-117c-4427-bf6b-33d916c80e83
+		summarizeBy: none
+		sourceColumn: Data Venda
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Cód. Produto'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c878fc2b-99c6-4ae8-a564-a715ddcd921b
+		summarizeBy: none
+		sourceColumn: Cód. Produto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtde. Vendida'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 5767b368-c340-42e9-ba6c-0f736584888b
+		summarizeBy: none
+		sourceColumn: Qtde. Vendida
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Valor Total'
+		dataType: double
+		isHidden
+		lineageTag: b6f89c34-128a-4271-a9d0-44a60129070b
+		summarizeBy: none
+		sourceColumn: Valor Total
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Vendas = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents(Path & "vendas.csv"), [Delimiter = ";", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"ID Venda", Int64.Type}, {"Data Venda", type date}, {"Cód. Produto", Int64.Type}, {"Qtde. Vendida", Int64.Type}, {"Valor Total", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

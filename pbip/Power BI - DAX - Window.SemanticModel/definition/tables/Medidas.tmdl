@@ -1,0 +1,121 @@
+table Medidas
+	lineageTag: f39debad-7517-4033-ab66-954f9bf98650
+
+	measure '0. Total Vendas' = SUM ( 'Vendas'[Valor Total] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 53ad1da0-fba1-486b-b4be-b731f781df13
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure '1. Média Móvel 3M' = ```
+			
+			    AVERAGEX (
+			        WINDOW (
+			            -2, REL,  
+			            0, REL,   
+			            ALLSELECTED (
+			                'Calendário'[Mês-Ano], 
+			                'Calendário'[Ano-Mês] 
+			            ),
+			            ORDERBY ('Calendário'[Ano-Mês], ASC )
+			        ), 
+			        [0. Total Vendas]
+			    )
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: dfd8adf5-d7a3-48fc-aeb7-9a8ddb23cdf8
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure '2. Acumulado no período selecionado' = ```
+			
+			    SUMX (
+			        WINDOW (
+			            1, ABS,
+			            0, REL, 
+			            ALLSELECTED ( 
+			                'Calendário'[Mês-Ano], 
+			                'Calendário'[Ano-Mês]
+			            ),
+			            ORDERBY ( 'Calendário'[Ano-Mês], ASC )
+			        ),
+			        [0. Total Vendas]
+			    )
+			
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 79f2fbaa-3cca-4572-a5b8-b84ebd430eef
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure '3. Acumulado no período do ano' = ```
+			
+			    SUMX (
+			        WINDOW (
+			            1, ABS,
+			            0, REL, 
+			            ALLSELECTED ( 
+			                'Calendário'[Ano], 
+			                'Calendário'[Mês-Ano], 
+			                'Calendário'[Ano-Mês]
+			            ),
+			            ORDERBY ( 'Calendário'[Ano-Mês], ASC ),
+			            PARTITIONBY ( 'Calendário'[Ano] )
+			        ),
+			        [0. Total Vendas]
+			    )
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: cb4c8336-2901-4d19-b91b-c37959e650b8
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure '4. % Pareto Produto' = ```
+			
+			VAR ProdutosComVendas = 
+			    ADDCOLUMNS (
+			        ALLSELECTED ( 'Produto'[Cód. Produto] ),
+			        "@TotalVendas", [0. Total Vendas]
+			    )
+			
+			VAR VendasAcumuladas = 
+			    SUMX (
+			        WINDOW (
+			            1, ABS,
+			            0, REL,
+			            ProdutosComVendas,
+			            ORDERBY ( [@TotalVendas], DESC )
+			        ),
+			        [@TotalVendas]
+			    )
+			
+			VAR TotalVendasSelecionadas =
+			    SUMX (
+			        ProdutosComVendas,
+			        [@TotalVendas]
+			    )
+			
+			RETURN
+			    DIVIDE ( VendasAcumuladas, TotalVendasSelecionadas )
+			```
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		lineageTag: 02d003d5-efb2-4d68-9f98-a788516f2b8f
+
+	column Value
+		isHidden
+		formatString: 0
+		lineageTag: 07f2f50f-2567-48fc-99de-ee5f17af9b6d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = calculated
+		mode: import
+		source = ```
+				{0}  
+				```
+
+	annotation PBI_Id = df10722bd4ea40c681b650fe097328f0
+

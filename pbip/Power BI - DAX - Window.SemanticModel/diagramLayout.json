@@ -1,0 +1,77 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 379,
+            "y": 0
+          },
+          "nodeIndex": "Calendário",
+          "nodeLineageTag": "4035b0dc-6bc0-4def-b5d4-b8d595463d3c",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 224
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "Produto",
+          "nodeLineageTag": "01122a93-052c-4aac-9287-723e98814814",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 176
+        },
+        {
+          "location": {
+            "x": 160,
+            "y": 217
+          },
+          "nodeIndex": "Vendas",
+          "nodeLineageTag": "9dd72642-6225-4d0c-9009-befb0decd201",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 210
+        },
+        {
+          "location": {
+            "x": 654,
+            "y": 0
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "f39debad-7517-4033-ab66-954f9bf98650",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

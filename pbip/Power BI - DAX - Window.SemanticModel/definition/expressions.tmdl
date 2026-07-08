@@ -1,0 +1,7 @@
+expression Path = "C:\Users\alison.pezzott\Repos\powerbi-dax-window-20260707\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=false]
+	lineageTag: 61820379-36d3-4bc5-8d7b-1d48c6d09029
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

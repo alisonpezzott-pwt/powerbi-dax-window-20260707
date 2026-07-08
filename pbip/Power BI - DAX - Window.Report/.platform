@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Power BI - DAX - Window"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f45df43b-4d0b-49a2-a3ad-b2f6fb9e7540"
+  }
+}

@@ -1,0 +1,8 @@
+relationship AutoDetected_c999920c-8d2e-4120-a90d-f7f7c4a7b657
+	fromColumn: Vendas.'Cód. Produto'
+	toColumn: Produto.'Cód. Produto'
+
+relationship 6e86416e-e352-9db2-be8c-50c2b9f65337
+	fromColumn: Vendas.'Data Venda'
+	toColumn: Calendário.Data
+
